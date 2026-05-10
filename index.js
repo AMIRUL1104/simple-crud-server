@@ -12,7 +12,7 @@ const cors = require("cors");
 const port = 4000;
 
 // MongoDB package থেকে প্রয়োজনীয় জিনিস import করা হয়েছে
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 
 // MongoDB connection string
 // এই URI ব্যবহার করে MongoDB Atlas এর সাথে connect হবে
@@ -67,7 +67,7 @@ async function run() {
     // route: http://localhost:4000/users
     app.get("/users", async (req, res) => {
       // Database থেকে সব user data find করা হচ্ছে
-      const cursor = userCollection.find();
+      const cursor = await userCollection.find();
 
       // console.log(cursor);
 
@@ -77,6 +77,20 @@ async function run() {
 
       // Database এর data frontend এ send করা হচ্ছে
       res.send(result);
+    });
+
+    // এই route এ frontend request পাঠাবে
+    // route: http://localhost:4000/users/:id
+    app.get("/users/:id", async (req, res) => {
+      const id = req.params.id;
+
+      const query = {
+        _id: new ObjectId(id),
+      };
+
+      const user = await userCollection.findOne(query);
+
+      res.send(user);
     });
 
     // ======================
