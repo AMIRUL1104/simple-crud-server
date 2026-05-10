@@ -92,6 +92,19 @@ async function run() {
 
       res.send(user);
     });
+    // এই route এ frontend request পাঠাবে
+    // route: http://localhost:4000/users/:id
+    app.delete("/users/:id", async (req, res) => {
+      const id = req.params.id;
+
+      const query = {
+        _id: new ObjectId(id),
+      };
+
+      const user = await userCollection.deleteOne(query);
+
+      res.send(user);
+    });
 
     // ======================
     // MongoDB Connection Check
