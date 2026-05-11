@@ -8,6 +8,9 @@ const app = express();
 // এটি frontend এবং backend এর মধ্যে connection allow করে
 const cors = require("cors");
 
+// Load environment variables from .env
+require("dotenv").config();
+
 // Server কোন port এ চলবে সেটি define করা হয়েছে
 const port = 4000;
 
@@ -16,7 +19,7 @@ const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 
 // MongoDB connection string
 // এই URI ব্যবহার করে MongoDB Atlas এর সাথে connect হবে
-const uri = `mongodb+srv://simple-crud-users:6nAkrLnTq1YDmpCX@cluster0.lj8wbxs.mongodb.net/?appName=Cluster0`;
+const uri = process.env.MONGO_URI;
 
 // ======================
 // Middleware Section
@@ -92,6 +95,7 @@ async function run() {
 
       res.send(user);
     });
+
     // এই route এ frontend request পাঠাবে
     // route: http://localhost:4000/users/:id
     app.delete("/users/:id", async (req, res) => {
@@ -104,6 +108,14 @@ async function run() {
       const user = await userCollection.deleteOne(query);
 
       res.send(user);
+    });
+
+    app.post("/users", async (req, res) => {
+      const newUser = req.body;
+      const result = await userCollection.insertOne(newUser);
+      console.log(result);
+
+      res.send(result);
     });
 
     // ======================
@@ -152,16 +164,3 @@ app.listen(port, () => {
   // Server কোন port এ চলছে তা console এ দেখাবে
   console.log(`Example app listening on port ${port}`);
 });
-
-// ======================
-// MongoDB Credentials
-// ======================
-
-// Database password
-// 6nAkrLnTq1YDmpCX
-
-// Database username
-// simple-crud-users
-
-// MongoDB connection string format
-// mongodb+srv://<db_username>:<db_password>@cluster0.lj8wbxs.mongodb.net/?appName=Cluster0
