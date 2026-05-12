@@ -118,6 +118,47 @@ async function run() {
       res.send(result);
     });
 
+    app.patch("/users/:id", async (req, res) => {
+      // try {
+      //   const id = req.params.id;
+      //   const updatedData = req.body;
+
+      //   const filter = { _id: new ObjectId(id) };
+
+      //   const updatedDoc = {
+      //     $set: {
+      //       name: updatedData.name,
+      //       email: updatedData.email,
+      //       role: updatedData.role,
+      //     },
+      //   };
+
+      //   const result = await userCollection.updateOne(filter, updatedDoc);
+
+      //   res.send(result);
+      // } catch (error) {
+      //   console.log(error);
+      //   res.status(500).send({ message: "Server Error" });
+      // }
+
+      const id = req.params.id;
+      const updatedData = req.body;
+
+      const filter = { _id: new ObjectId(id) };
+
+      const updatedDoc = {
+        $set: {
+          name: updatedData.name,
+          email: updatedData.email,
+          role: updatedData.role,
+        },
+      };
+
+      const result = await userCollection.updateOne(filter, updatedDoc);
+
+      res.send(result);
+    });
+
     // ======================
     // MongoDB Connection Check
     // ======================
